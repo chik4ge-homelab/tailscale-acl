@@ -59,14 +59,16 @@
       "proto": "tcp",
       "accept": [
         "private-control-plane:6443",
-        "private-control-plane:50000"
+        "private-control-plane:50000",
+        "tag:proxmox:22"
       ],
       "deny": [
         "private-control-plane:22",
         "private-control-plane:443",
+        "tag:proxmox:8006",
+        "tag:proxmox:443",
         "tag:k8s:443",
         "tag:k8s:25565",
-        "tag:proxmox:8006",
         "tag:oci-edge:22",
         "tag:truenas:445",
         "tag:minecraft-proxy:25565",

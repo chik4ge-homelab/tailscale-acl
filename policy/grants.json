@@ -160,6 +160,17 @@
     },
     {
       "src": [
+        "tag:codex"
+      ],
+      "dst": [
+        "tag:proxmox"
+      ],
+      "ip": [
+        "tcp:22"
+      ]
+    },
+    {
+      "src": [
         "group:admin"
       ],
       "dst": [
