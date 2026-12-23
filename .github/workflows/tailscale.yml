@@ -6,8 +6,6 @@ on:
     paths:
       - policy/**
       - secrets.sops.json
-      - secrets.proxmox.sops.json
-      - .sops.yaml
       - scripts/render-policy.sh
       - .github/workflows/tailscale.yml
   pull_request:
@@ -15,8 +13,6 @@ on:
     paths:
       - policy/**
       - secrets.sops.json
-      - secrets.proxmox.sops.json
-      - .sops.yaml
       - scripts/render-policy.sh
       - .github/workflows/tailscale.yml
   workflow_dispatch:
