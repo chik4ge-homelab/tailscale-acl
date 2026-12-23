@@ -28,19 +28,22 @@ and tests in plaintext for review.
 
 ## Codex Cloud identity
 
-Codex Cloud uses the dedicated `tag:codex` identity. Its grant permits only TCP 6443
-and TCP 50000 to the encrypted `private-control-plane` host alias. It has no SSH rule
-and no access to user-owned devices or other tagged services. User terminals continue
-to use their user identity and existing grants.
+Codex Cloud uses the dedicated `tag:codex` identity. Its grants permit TCP 6443 and
+TCP 50000 to the encrypted `private-control-plane` host alias, plus TCP 22 to
+`tag:proxmox` for read-only Proxmox host inspection. It cannot reach the Proxmox web
+API on TCP 8006 or other ports. This is a network grant only: it does not add a
+Tailscale SSH login rule or change host SSH authentication. Codex has no access to
+user-owned devices or other tagged services. User terminals continue to use their
+user identity and existing grants.
 
 Configure the Codex Cloud environment's Tailscale VPN with a dedicated auth key that
 has the `tag:codex` tag and both **Reusable** and **Ephemeral** enabled. Do not reuse a
 personal or untagged key. The tag makes the device tag-owned instead of user-owned;
 ephemeral nodes are removed after disconnecting. Tailscale auth keys expire within
 90 days, so replace the environment credential before its expiry. The key can register
-multiple Codex nodes, but the ACL limits those nodes to the two control-plane ports
-above. If the environment exposes the credential to task processes, those processes
-can use it to register another similarly restricted node.
+multiple Codex nodes, but the ACL limits those nodes to the control-plane ports and
+Proxmox SSH path above. If the environment exposes the credential to task processes,
+those processes can use it to register another similarly restricted node.
 
 Apply the policy before creating the tagged key so `tag:codex` exists in the tailnet.
 After replacing the environment credential, verify the new Codex device has the
