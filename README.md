@@ -9,8 +9,7 @@ Tailscale JSON sections. The build creates one policy file for Tailscale.
 * `policy/ssh.json`: plaintext `ssh` rules.
 * `policy/tests.json`: plaintext policy tests.
 * `policy/tag-owners.json`: plaintext tag names and owners.
-* `secrets.sops.json`: encrypted group membership and the control-plane host alias.
-* `secrets.proxmox.sops.json`: encrypted individual `/32` aliases for Proxmox hosts.
+* `secrets.sops.json`: encrypted group membership and private host addresses.
 * `scripts/render-policy.sh`: merges the fragments into a mode `0600` policy file in a
   temporary directory.
 * `scripts/policy-graph.py`: creates a Graphviz view from the plaintext grant and SSH
@@ -29,23 +28,19 @@ and tests in plaintext for review.
 
 ## Codex Cloud identity
 
-Codex Cloud uses the dedicated `tag:codex` identity. Its grants permit TCP 6443 and
-TCP 50000 to the encrypted `private-control-plane` host alias, plus TCP 22 to
-the encrypted `private-proxmox-host01` through `private-proxmox-host05` host aliases.
-It cannot reach the Proxmox web API on TCP 8006 or other ports. This is a network
-grant only: it does not add a Tailscale SSH login rule or change host SSH
-authentication. Codex has no access to
-user-owned devices or other tagged services. User terminals continue to use their
-user identity and existing grants.
+Codex Cloud uses the dedicated `tag:codex` identity. Its grant permits only TCP 6443
+and TCP 50000 to the encrypted `private-control-plane` host alias. It has no SSH rule
+and no access to user-owned devices or other tagged services. User terminals continue
+to use their user identity and existing grants.
 
 Configure the Codex Cloud environment's Tailscale VPN with a dedicated auth key that
 has the `tag:codex` tag and both **Reusable** and **Ephemeral** enabled. Do not reuse a
 personal or untagged key. The tag makes the device tag-owned instead of user-owned;
 ephemeral nodes are removed after disconnecting. Tailscale auth keys expire within
 90 days, so replace the environment credential before its expiry. The key can register
-multiple Codex nodes, but the ACL limits those nodes to the control-plane ports and
-Proxmox SSH path above. If the environment exposes the credential to task processes,
-those processes can use it to register another similarly restricted node.
+multiple Codex nodes, but the ACL limits those nodes to the two control-plane ports
+above. If the environment exposes the credential to task processes, those processes
+can use it to register another similarly restricted node.
 
 Apply the policy before creating the tagged key so `tag:codex` exists in the tailnet.
 After replacing the environment credential, verify the new Codex device has the
@@ -65,12 +60,11 @@ Kubernetes services.
 
 ## Merge and validation
 
-Each plaintext policy source is a JSON object with a distinct Tailscale top-level key.
-The base SOPS fragment and Proxmox host fragment both contain `hosts`; the renderer
-merges those maps only when every new alias is private, uses an individual `/32`, and
-does not already exist. The build streams SOPS plaintext directly into `jq` without
-writing decrypted secrets fragments. It rejects non-object fragments and all other
-duplicate top-level keys before combining them.
+Each plaintext source is a JSON object with a distinct Tailscale top-level key. The
+build sends SOPS plaintext directly to `jq`; it does not write a decrypted secrets
+fragment. It rejects non-object fragments and duplicate top-level keys before combining
+them. The generated policy was compared semantically with the previous policy before
+this refactor was prepared.
 
 ## Key management
 
@@ -111,14 +105,13 @@ Edit the four files under `policy/` as normal Tailscale policy JSON. This keeps
 To edit encrypted values, use SOPS' editor with the local key supplied through fnox:
 
 ```sh
-mise exec -- fnox --non-interactive --if-missing error --no-daemon exec sops secrets.proxmox.sops.json
+mise exec -- fnox --non-interactive --if-missing error --no-daemon exec sops secrets.sops.json
 ```
 
-To create or restructure the base encrypted data, prepare `secrets.json` with restrictive
-permissions. It is ignored by Git. Include the `groups` object and the existing `hosts`
-object, then encrypt it using the public age recipient. Keep new private host aliases
-in `secrets.proxmox.sops.json` so they can be reviewed and rotated separately. The
-renderer rejects aliases that overlap with the base `hosts` map.
+To create or restructure the encrypted data, prepare `secrets.json` with restrictive
+permissions. It is ignored by Git. Include the `groups` object and a `hosts` object with
+private addresses keyed by `private-*` aliases, then encrypt it using the public age
+recipient:
 
 ```sh
 set -eu

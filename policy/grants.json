@@ -183,21 +183,6 @@
     },
     {
       "src": [
-        "tag:codex"
-      ],
-      "dst": [
-        "private-proxmox-host01",
-        "private-proxmox-host02",
-        "private-proxmox-host03",
-        "private-proxmox-host04",
-        "private-proxmox-host05"
-      ],
-      "ip": [
-        "tcp:22"
-      ]
-    },
-    {
-      "src": [
         "tag:k8s"
       ],
       "dst": [
