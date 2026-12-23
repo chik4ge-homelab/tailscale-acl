@@ -28,18 +28,19 @@ and tests in plaintext for review.
 
 ## Codex Cloud identity
 
-Codex Cloud uses the dedicated `tag:codex` identity. Its grant permits only TCP 6443
-and TCP 50000 to the encrypted `private-control-plane` host alias. It has no SSH rule
-and no access to user-owned devices or other tagged services. User terminals continue
-to use their user identity and existing grants.
+Codex Cloud uses the dedicated `tag:codex` identity. Its grants permit TCP 6443 and
+TCP 50000 to the encrypted `private-control-plane` host alias and TCP 22 to
+`tag:proxmox`. Proxmox uses the system OpenSSH server and its existing SSH keys.
+There is no Tailscale SSH rule for Codex. User terminals continue to use their
+user identity and existing grants.
 
 Configure the Codex Cloud environment's Tailscale VPN with a dedicated auth key that
 has the `tag:codex` tag and both **Reusable** and **Ephemeral** enabled. Do not reuse a
 personal or untagged key. The tag makes the device tag-owned instead of user-owned;
 ephemeral nodes are removed after disconnecting. Tailscale auth keys expire within
 90 days, so replace the environment credential before its expiry. The key can register
-multiple Codex nodes, but the ACL limits those nodes to the two control-plane ports
-above. If the environment exposes the credential to task processes, those processes
+multiple Codex nodes, but the ACL limits those nodes to the control-plane ports and Proxmox SSH
+port above. If the environment exposes the credential to task processes, those processes
 can use it to register another similarly restricted node.
 
 Apply the policy before creating the tagged key so `tag:codex` exists in the tailnet.
@@ -47,6 +48,13 @@ After replacing the environment credential, verify the new Codex device has the
 `tag:codex` identity and no user owner. Remove obsolete Codex devices individually
 after confirming they are old Codex nodes; do not remove other devices owned by the
 same user.
+
+## Proxmox hosts
+
+The five physical hosts use `tag:proxmox`. Admin devices retain TCP 22 and
+8006 access. Codex is limited to TCP 22. These rules allow network access to
+OpenSSH; SSH authentication remains governed by each host's authorized keys.
+Tailscale SSH is disabled on the hosts.
 
 ## Minecraft public ingress
 
