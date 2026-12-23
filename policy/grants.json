@@ -160,17 +160,6 @@
     },
     {
       "src": [
-        "tag:codex"
-      ],
-      "dst": [
-        "tag:proxmox"
-      ],
-      "ip": [
-        "tcp:22"
-      ]
-    },
-    {
-      "src": [
         "group:admin"
       ],
       "dst": [
@@ -190,6 +179,21 @@
       "ip": [
         "tcp:6443",
         "tcp:50000"
+      ]
+    },
+    {
+      "src": [
+        "tag:codex"
+      ],
+      "dst": [
+        "private-proxmox-host01",
+        "private-proxmox-host02",
+        "private-proxmox-host03",
+        "private-proxmox-host04",
+        "private-proxmox-host05"
+      ],
+      "ip": [
+        "tcp:22"
       ]
     },
     {

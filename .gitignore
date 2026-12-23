@@ -2,6 +2,7 @@
 /policy.hujson
 /policy.secrets.json
 /secrets.json
+/secrets.proxmox.json
 /build/
 
 # Local age keys
