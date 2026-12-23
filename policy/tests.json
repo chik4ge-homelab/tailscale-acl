@@ -13,12 +13,12 @@
         "tag:oci-edge:22",
         "tag:minecraft-proxy:22",
         "tag:minecraft-backend:22",
-        "tag:truenas:445"
+        "tag:truenas:445",
+        "tag:proxmox:22"
       ],
       "deny": [
         "group:admin:443",
         "tag:k8s:22",
-        "tag:proxmox:22",
         "tag:oci-edge:443",
         "tag:gatus:22",
         "tag:gatus:443",
@@ -59,7 +59,8 @@
       "proto": "tcp",
       "accept": [
         "private-control-plane:6443",
-        "private-control-plane:50000"
+        "private-control-plane:50000",
+        "tag:proxmox:22"
       ],
       "deny": [
         "private-control-plane:22",
@@ -67,7 +68,6 @@
         "tag:k8s:443",
         "tag:k8s:25565",
         "tag:proxmox:8006",
-        "tag:proxmox:22",
         "tag:oci-edge:22",
         "tag:truenas:445",
         "tag:minecraft-proxy:25565",
@@ -75,7 +75,9 @@
         "tag:minecraft-proxy:22",
         "tag:minecraft-backend:22",
         "group:admin:22",
-        "group:admin:443"
+        "group:admin:443",
+        "tag:proxmox:23",
+        "tag:proxmox:2222"
       ]
     },
     {
@@ -103,6 +105,14 @@
         "tag:k8s:443",
         "tag:proxmox:8006",
         "tag:truenas:445"
+      ]
+    },
+    {
+      "src": "tag:codex",
+      "proto": "udp",
+      "deny": [
+        "tag:proxmox:22",
+        "tag:proxmox:8006"
       ]
     }
   ]
