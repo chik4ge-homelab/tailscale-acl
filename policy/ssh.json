@@ -33,6 +33,31 @@
         "group:admin"
       ],
       "dst": [
+        "tag:proxmox"
+      ],
+      "users": [
+        "root",
+        "autogroup:nonroot"
+      ]
+    },
+    {
+      "action": "accept",
+      "src": [
+        "tag:codex"
+      ],
+      "dst": [
+        "tag:proxmox"
+      ],
+      "users": [
+        "root"
+      ]
+    },
+    {
+      "action": "accept",
+      "src": [
+        "group:admin"
+      ],
+      "dst": [
         "tag:minecraft-proxy",
         "tag:minecraft-backend"
       ],
