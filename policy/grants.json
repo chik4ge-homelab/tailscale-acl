@@ -203,6 +203,17 @@
       "ip": [
         "tcp:8405"
       ]
+    },
+    {
+      "src": [
+        "tag:minecraft-router-egress"
+      ],
+      "dst": [
+        "tag:minecraft-backend"
+      ],
+      "ip": [
+        "tcp:25565"
+      ]
     }
   ]
 }
