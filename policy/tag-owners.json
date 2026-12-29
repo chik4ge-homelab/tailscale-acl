@@ -30,6 +30,9 @@
     ],
     "tag:codex": [
       "group:admin"
+    ],
+    "tag:minecraft-router-egress": [
+      "tag:k8s-operator"
     ]
   }
 }
