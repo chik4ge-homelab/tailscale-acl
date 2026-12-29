@@ -214,6 +214,17 @@
       "ip": [
         "tcp:25565"
       ]
+    },
+    {
+      "src": [
+        "autogroup:admin"
+      ],
+      "dst": [
+        "tag:minecraft-backend"
+      ],
+      "ip": [
+        "tcp:22"
+      ]
     }
   ]
 }
