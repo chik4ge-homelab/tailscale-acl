@@ -1,0 +1,7 @@
+{
+  "autoApprovers": {
+    "exitNode": [
+      "tag:exit-adblock"
+    ]
+  }
+}

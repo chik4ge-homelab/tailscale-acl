@@ -31,6 +31,7 @@ sops --decrypt "${repo_root}/secrets.sops.json" \
     "${repo_root}/policy/grants.json" \
     "${repo_root}/policy/ssh.json" \
     "${repo_root}/policy/tests.json" \
+    "${repo_root}/policy/auto-approvers.json" \
     "${repo_root}/policy/tag-owners.json" \
     - > "${tmp_output}"
 chmod 0600 -- "${tmp_output}"

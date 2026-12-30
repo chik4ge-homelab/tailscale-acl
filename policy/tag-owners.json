@@ -33,6 +33,9 @@
     ],
     "tag:minecraft-router-egress": [
       "tag:k8s-operator"
+    ],
+    "tag:exit-adblock": [
+      "tag:k8s-operator"
     ]
   }
 }

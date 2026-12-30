@@ -225,6 +225,20 @@
       "ip": [
         "tcp:22"
       ]
+    },
+    {
+      "src": [
+        "group:admin"
+      ],
+      "dst": [
+        "autogroup:internet"
+      ],
+      "via": [
+        "tag:exit-adblock"
+      ],
+      "ip": [
+        "*"
+      ]
     }
   ]
 }
