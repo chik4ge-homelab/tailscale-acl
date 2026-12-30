@@ -8,6 +8,7 @@ Tailscale JSON sections. The build creates one policy file for Tailscale.
 * `policy/grants.json`: plaintext `grants` rules.
 * `policy/ssh.json`: plaintext `ssh` rules.
 * `policy/tests.json`: plaintext policy tests.
+* `policy/auto-approvers.json`: plaintext route and exit-node auto-approvers.
 * `policy/tag-owners.json`: plaintext tag names and owners.
 * `secrets.sops.json`: encrypted group membership and private host addresses.
 * `scripts/render-policy.sh`: merges the fragments into a mode `0600` policy file in a
@@ -106,8 +107,14 @@ Leave the audience field empty to use Tailscale's generated audience (`api.tails
 
 ## Editing and encryption
 
-Edit the four files under `policy/` as normal Tailscale policy JSON. This keeps
-`grants`, `ssh`, `tests`, and tag ownership easy to review independently.
+Edit the files under `policy/` as normal Tailscale policy JSON. This keeps
+`grants`, `ssh`, `tests`, auto-approvers, and tag ownership easy to review
+independently.
+
+The ad-blocking exit node is owned by `tag:k8s-operator`; only `group:admin`
+can route `autogroup:internet` traffic through `tag:exit-adblock`. The grant is
+explicitly scoped with `via`, so it does not add subnet access or access to any
+other exit node. Keep the exit-node auto-approver limited to this tag.
 
 To edit encrypted values, use SOPS' editor with the local key supplied through fnox:
 
