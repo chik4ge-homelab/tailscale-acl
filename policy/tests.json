@@ -15,8 +15,8 @@
         "tag:minecraft-backend:22",
         "tag:truenas:445",
         "tag:proxmox:22",
-        "autogroup:internet:443",
-        "autogroup:internet:53"
+        "1.1.1.1:443",
+        "1.1.1.1:53"
       ],
       "deny": [
         "group:admin:443",
@@ -37,7 +37,7 @@
       "src": "group:admin",
       "proto": "udp",
       "accept": [
-        "autogroup:internet:53"
+        "1.1.1.1:53"
       ]
     },
     {
@@ -141,7 +141,7 @@
       "src": "tag:codex",
       "proto": "tcp",
       "deny": [
-        "autogroup:internet:443"
+        "1.1.1.1:443"
       ]
     }
   ]
